@@ -3,6 +3,13 @@
   padding: 0;
 }
 
+body {
+    min-height: 100vh;
+    background-color: #0b0e14;
+    display: flex;
+    flex-direction: column;
+}
+
 header {
     font-family: "Courier New", Courier, monospace;
     font-size: 18px;
@@ -33,6 +40,7 @@ footer {
     padding-left: 50px;
     font-size: 20px;
     line-height: 40px;
+    flex: 1;
 }
 
 #logo {
@@ -81,4 +89,14 @@ footer {
     border-style: solid;
     border-width: 2px;
     padding-left: 50px;
+}
+
+#cmd {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: white;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 18px;
+    width: 80%;
 }
