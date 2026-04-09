@@ -43,6 +43,15 @@ footer {
     flex: 1;
 }
 
+#titlecard {
+    background-color: #0b0e14;
+    font-family: "Courier New", Courier, monospace;
+    padding-left: 50px;
+    font-size: 20px;
+    line-height: 40px;
+
+}
+
 #logo {
     background-color: #0b0e14;
     color: #39d98a;

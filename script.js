@@ -2,9 +2,7 @@ const input = document.getElementById('cmd');
 
 const commands = {
     help: function(){
-        let div = document.createElement('div');
-        div.className = "reg-text";
-        div.innerHTML = `
+        return `
             <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
             <span class="white-text">${input.value}</span>
             <br>
@@ -28,15 +26,11 @@ const commands = {
 
             <br>
         `;
-
-        document.getElementById('content').appendChild(div);
         
          },
     about: function(){
 
-        let div = document.createElement('div');
-        div.className = 'reg-text';
-        div.innerHTML = `
+        return `
         
             <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
             <span class="white-text">${input.value}</span>
@@ -50,20 +44,68 @@ const commands = {
             <span class="reg-text">Run <strong><span class="green-text">skills</span></strong> to see what I work with.</span>
             <pre> </pre>
 
-        `
-        document.getElementById('content').appendChild(div);
+        `;
 
      },
-    skills: function(){return "returns my current skillset with its respective strength." }, 
-    projects: function(){return "returns a list of my projects, its status, and its descriptions" },
-    contact: function(){return "returns a list of verified contacts" },
-    clear: function(){ return "clears the page of all content." }
+    skills: function(){
+
+        return `
+
+         <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
+            <span class="white-text">${input.value}</span>
+            <br>
+
+            <strong><span class="blue-text">Table: Summary</span></strong><br>
+
+            <table>
+            <tr>
+                <th>Skill</th>
+                <th>Status</th>
+                <th>Proficiency</th>
+            </tr>
+            <tr>
+                <th>HTML</th>
+                <th>On-going</th>
+                <th>Intermediate</th>
+            </tr>
+            <tr>
+                <th>CSS</th>
+                <th>On-going</th>
+                <th>Intermediate</th>
+            </tr>
+            <tr>
+                <th>JavaScript</th>
+                <th>On-going</th>
+                <th>Beginner</th>
+            </tr>
+
+        
+        `;
+
+     }, 
+    projects: function(){ },
+    contact: function(){ },
+    clear: function(){ }
+
+}
+
+function print(htmlString){
+    if (input.value !== 'clear'){
+        let div = document.createElement('div');
+        div.className = "reg-text";
+        div.innerHTML = htmlString;
+        document.getElementById('content').appendChild(div);
+
+    } else{
+        document.getElementById('content').innerHTML = "";
+    }
+
 
 }
 
 input.addEventListener('keydown', function(e) {
     if (e.key === 'Enter') {
-        commands[input.value]();
+        print(commands[input.value]());
         input.value = "";
     }
 });
