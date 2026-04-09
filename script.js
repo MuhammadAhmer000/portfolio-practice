@@ -1,4 +1,6 @@
 const input = document.getElementById('cmd');
+const history_queue = [];
+let key_index = -1; // or use null
 
 const commands = {
     help: function(){
@@ -151,19 +153,55 @@ function command_not_found(){
 
 input.addEventListener('keydown', function(e) {
 
-
     if (e.key === 'Enter') {
         if (!(input.value in commands)){
             command_not_found();
 
         } else {
             print(commands[input.value]());
+            key_index++;
+            history_queue.push(input.value);
+            console.log(history_queue); // remove later
+            console.log(key_index);
+            
             
         }
 
         input.value = "";
         document.getElementById( 'content' ).scrollIntoView();
-    } 
+    } else if (e.key === 'ArrowDown'){
 
+        if (history_queue.length !== 0){
+
+            if (key_index >= history_queue.length - 1){
+
+            }
+            else {
+                key_index++;
+                input.value = history_queue[key_index];
+                
+            }
+                
+            console.log(key_index);
+            
+        }
+    
+    } else if (e.key === 'ArrowUp'){
+
+        if (history_queue.length !== 0){
+
+            
+            if (key_index <= 0) {}
+            else {
+                key_index--;
+                input.value = history_queue[key_index];
+            }
+                
+            console.log(key_index);
+        }
+
+
+    }
 
 });
+
