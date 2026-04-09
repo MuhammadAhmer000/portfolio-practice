@@ -79,13 +79,45 @@ const commands = {
                 <th>Beginner</th>
             </tr>
 
-        
+            <br>
         `;
 
      }, 
-    projects: function(){ },
-    contact: function(){ },
-    clear: function(){ }
+    projects: function(){
+
+        return `
+            <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
+            <span class="white-text">${input.value}</span>
+            
+            <ol>
+                <li><span class="white-text">Command Line Portfolio (Terminal UI):</span> A browser-based terminal that mimics a Linux shell where users can type commands like help, projects, and contact to navigate your portfolio.</li>
+                <li><span class="white-text">Real-Time Weather Dashboard:</span> Uses the OpenWeather API to display current weather, forecasts, and dynamic UI changes based on conditions.</li>
+                <li><span class="white-text">GitHub Profile Analyzer:</span> Fetches data from the GitHub API to visualize repositories, languages used, and contribution stats.</li>
+                <li><span class="white-text">Movie Search Web App:</span> Search and display movies using the The Movie Database API with filters, ratings, and responsive UI.</li>
+                <li><span class="white-text">Interactive To-Do App (Advanced):</span> A productivity app with drag-and-drop tasks, deadlines, categories, and local storage persistence.</li>
+            </ol>
+            <br>
+        
+        `
+
+     },
+    contact: function(){
+
+        return `
+            <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
+            <span class="white-text">${input.value}</span>
+            
+            <ul>
+                <li><span class="white-text"><a href="https://www.google.com/">Sarah Khan — Frontend Engineer:</a></span> Worked on UI optimization and responsive design improvements for web applications.</li>
+                <li><span class="white-text"><a href="https://www.google.com/">Ahmed Al-Mansoori — Software Engineer:</a></span> Collaborated on backend integration and API handling for full-stack applications.</li>
+                <li><span class="white-text"><a href="https://www.google.com/">Daniel Park — Product Manager:</a></span> Provided product direction, feature prioritization, and user experience insights.</li>
+            </ul>
+            <br>
+        
+        `
+
+     },
+    clear: function(){ } // don't need this I think
 
 }
 
@@ -103,9 +135,35 @@ function print(htmlString){
 
 }
 
+function command_not_found(){
+
+    let div = document.createElement('div');
+    div.className = "reg-text";
+    div.innerHTML = `
+
+        <span class="green-text">guest@portfolio</span><span class="reg-text">:</span><span class="green-text">~</span><span class="reg-text">$</span>
+            <span class="white-text">command '${input.value}' not found. please check 'help'</span>
+            <br><br>
+    
+    `;
+    document.getElementById('content').appendChild(div);
+}
+
 input.addEventListener('keydown', function(e) {
+
+
     if (e.key === 'Enter') {
-        print(commands[input.value]());
+        if (!(input.value in commands)){
+            command_not_found();
+
+        } else {
+            print(commands[input.value]());
+            
+        }
+
         input.value = "";
-    }
+        document.getElementById( 'content' ).scrollIntoView();
+    } 
+
+
 });

@@ -83,7 +83,7 @@ footer {
     color: #32b977;
 }
 
-.white-text {
+ol li::marker, .white-text {
     font-family: "Courier New", Courier, monospace;
     color: white;
 }
@@ -108,4 +108,9 @@ footer {
     font-family: "Courier New", Courier, monospace;
     font-size: 18px;
     width: 80%;
+}
+
+ol {
+    padding-left: 50px;
+    padding-right: 400px;
 }
